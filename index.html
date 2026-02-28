@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa en Tiempo Real</title>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    
+    <!-- Mapbox GL JS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor-app">
+        <header class="cabecera-app">
+            <div class="contenido-cabecera">
+                <h1>📍 Monitor de Ubicación en Tiempo Real</h1>
+                <p>Seguimiento de <strong>CristhianPacsi</strong></p>
+            </div>
+            <div class="estado-conexion" id="estadoConexion">
+                <span class="punto-estado" id="puntoEstado"></span>
+                <span class="texto-estado" id="textoEstado">Conectando...</span>
+            </div>
+        </header>
+        
+        <main class="contenedor-mapa">
+            <div id="map"></div>
+        </main>
+        
+        <div class="panel-info" id="panelInfo">
+            <h3>Información de ubicación</h3>
+            <div class="detalles-ubicacion">
+                <p><strong>Latitud:</strong> <span id="valorLat">-16.5000</span></p>
+                <p><strong>Longitud:</strong> <span id="valorLng">-68.1193</span></p>
+                <p><strong>Última actualización:</strong> <span id="horaActualizacion">---</span></p>
+                <p><strong>Hace:</strong> <span id="haceTiempo">---</span></p>
+                <button class="btn-centrar" id="btnCentrar">
+                    <span></span> Centrar en mi ubicación
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html
